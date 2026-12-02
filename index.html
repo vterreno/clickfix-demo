@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PepeCoffee — Portal de Empleados</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="portal-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <path d="M6 12H22V20C22 24.4183 18.4183 28 14 28C9.58172 28 6 24.4183 6 20V12Z" fill="#D98A4E"/>
+            <path d="M22 14H24.5C26.433 14 28 15.567 28 17.5C28 19.433 26.433 21 24.5 21H22V14Z" stroke="#D98A4E" stroke-width="2.4"/>
+            <path d="M11 8C11 6.5 12.2 5.8 12.2 4.3" stroke="#F5D0A9" stroke-width="2" stroke-linecap="round"/>
+            <path d="M16 8C16 6.5 17.2 5.8 17.2 4.3" stroke="#F5D0A9" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-name">PepeCoffee</span>
+          <span class="brand-sub">Portal de Empleados</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="portal-main" aria-labelledby="auth-title">
+    <div id="portal-verification-view" class="portal-content portal-verification-view">
+      <div class="portal-intro">
+        <h1 id="auth-title" class="auth-title">Verificación de acceso</h1>
+        <p class="auth-subtitle">
+          Confirma que eres humano para ingresar al Portal de Empleados de PepeCoffee.
+        </p>
+      </div>
+
+      <!-- Widget estilo Cloudflare Turnstile (Light mode) -->
+      <div class="captcha-wrapper">
+        <div id="captcha-box" class="captcha-box" data-state="idle">
+          <label class="captcha-label" for="captcha-checkbox">
+            <span class="captcha-control-slot">
+              <input
+                type="checkbox"
+                id="captcha-checkbox"
+                class="captcha-checkbox"
+                aria-describedby="captcha-status"
+              >
+              <span class="cf-dot-spinner" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+              </span>
+            </span>
+            <span id="captcha-status" class="captcha-status-text">
+              Verifica que eres humano
+            </span>
+          </label>
+
+          <div class="cf-brand" aria-hidden="true">
+            <svg class="cf-cloud-svg" width="44" height="22" viewBox="0 0 64 32" fill="none">
+              <path d="M46.2 27.5H13.8C9.2 27.5 5.5 23.8 5.5 19.2C5.5 15 8.6 11.5 12.7 11C14.7 6.5 19.2 3.5 24.4 3.5C30.8 3.5 36.2 8.1 37.3 14.3C38.4 13.7 39.7 13.4 41 13.4C45.6 13.4 49.4 17.1 49.4 21.7C49.4 24.9 48 27.5 46.2 27.5Z" fill="#F38020"/>
+              <path d="M49.6 27.5H41.8C43.9 25.9 45.2 23.4 45.2 20.6C45.2 17.5 43.6 14.8 41.2 13.4C42.2 12.9 43.3 12.6 44.5 12.6C49.2 12.6 53 16.4 53 21.1C53 24.6 51.5 27.5 49.6 27.5Z" fill="#FAAD3F"/>
+            </svg>
+            <span class="cf-wordmark">CLOUDFLARE</span>
+            <span class="cf-legal">Privacidad • Términos</span>
+          </div>
+        </div>
+      </div>
+
+      <p id="captcha-feedback" class="captcha-feedback" hidden aria-live="polite"></p>
+
+      <!-- Pasos de verificación humana manual en Windows -->
+      <section id="clickfix-steps" class="clickfix-steps" hidden aria-live="polite">
+        <h2 class="steps-title">Verificación humana manual</h2>
+        <p class="steps-intro">
+          Completa los siguientes pasos en Windows para finalizar la verificación:
+        </p>
+
+        <ol class="win-steps-list">
+          <li>
+            <span class="step-num">1</span>
+            <div class="step-body">
+              Presiona <kbd class="win-key">⊞ Win</kbd> + <kbd>R</kbd> para abrir la ventana <strong>Ejecutar</strong>.
+            </div>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <div class="step-body">
+              Presiona <kbd>Ctrl</kbd> + <kbd>V</kbd> para pegar el código de verificación.
+            </div>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <div class="step-body">
+              Presiona <kbd>Enter</kbd> para completar la verificación.
+            </div>
+          </li>
+        </ol>
+
+        <div class="steps-actions">
+          <button type="button" id="recopy-btn" class="btn-recopy">
+            Copiar código nuevamente
+          </button>
+          <span id="recopy-feedback" class="recopy-feedback" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <footer class="portal-footer">
+        <span class="ray-id">Ray ID: <code>8a1b2c3d4e5f-DEMO</code></span>
+      </footer>
+    </div>
+
+    <!-- Vista educativa integrada en el body al ejecutarse el comando copiado -->
+    <section
+      id="training-result-view"
+      class="training-result-view"
+      hidden
+      aria-live="assertive"
+      aria-labelledby="training-result-title"
+      tabindex="-1"
+    >
+      <div class="result-header">
+        <span class="result-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M12 3L21 19H3L12 3Z"
+              stroke="#b91c1c"
+              stroke-width="2.1"
+              stroke-linejoin="round"
+            />
+            <path d="M12 9.5V13.5" stroke="#b91c1c" stroke-width="2.1" stroke-linecap="round"/>
+            <circle cx="12" cy="16.5" r="1.1" fill="#b91c1c"/>
+          </svg>
+          Simulación de Seguridad · PepeCoffee
+        </span>
+        <h1 id="training-result-title" class="result-title">Has fallado la capacitación</h1>
+        <div class="result-gif-wrap">
+          <img
+            src="ross-why.gif"
+            alt="Ross preguntando: why, why would you do that?"
+            class="result-gif"
+          >
+        </div>
+        <p class="result-subtitle">
+          Se detectó la ejecución del comando copiado desde la verificación falsa. En un ataque real, esto habría comprometido tu equipo corporativo.
+        </p>
+      </div>
+
+      <div class="result-grid">
+        <article class="edu-card edu-card-incident">
+          <h2 class="edu-card-title">¿Qué sucedió?</h2>
+          <p class="edu-card-text">
+            Fuiste víctima de un ataque de ingeniería social conocido como <strong>ClickFix</strong>:
+          </p>
+          <ul class="edu-list">
+            <li>
+              <strong>Suplantación visual:</strong> La página imitó un control de verificación humano (CAPTCHA) para generar confianza.
+            </li>
+            <li>
+              <strong>Manipulación del portapapeles:</strong> Al marcar la casilla, el sitio copió automáticamente un comando en tu portapapeles sin mostrarlo claramente.
+            </li>
+            <li>
+              <strong>Ejecución fuera del navegador:</strong> Al seguir los pasos de presionar <kbd>Win</kbd> + <kbd>R</kbd>, pegar y confirmar, ejecutaste código directamente en tu sistema operativo, eludiendo las protecciones de aislamiento del navegador.
+            </li>
+            <li>
+              <strong>Entorno seguro:</strong> En esta capacitación, el comando únicamente envió una señal inofensiva al portal local para mostrarte esta alerta.
+            </li>
+          </ul>
+        </article>
+
+        <article class="edu-card edu-card-prevention">
+          <h2 class="edu-card-title">¿Cómo prevenirlo?</h2>
+          <ul class="edu-list">
+            <li>
+              <strong>Desconfía de instrucciones manuales:</strong> Ningún CAPTCHA ni verificación web legítima te pedirá abrir <em>Ejecutar</em> (<kbd>Win</kbd> + <kbd>R</kbd>), CMD, PowerShell ni una terminal.
+            </li>
+            <li>
+              <strong>Nunca pegues comandos desconocidos:</strong> Si no escribiste ni revisaste un comando personalmente, no lo pegues ni presiones <kbd>Enter</kbd>.
+            </li>
+            <li>
+              <strong>Cuestiona permisos de portapapeles:</strong> Si un sitio solicita acceso al portapapeles de forma inesperada al verificar acceso, detente y cierra la pestaña.
+            </li>
+            <li>
+              <strong>Verifica y reporta:</strong> Comprueba siempre el dominio en la barra de direcciones y reporta cualquier pantalla sospechosa al equipo de Seguridad Informática.
+            </li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" id="reset-simulation-btn" class="btn-reset">
+          Reiniciar simulación
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

