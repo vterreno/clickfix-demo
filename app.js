@@ -39,9 +39,9 @@
 
   function getClipboardCommand() {
     if (serverMode) {
-      const rawCommand = `curl -s "${window.location.origin}/api/trigger?sid=${sessionId}"\n`;
+      const rawCommand = `Invoke-RestMethod '${window.location.origin}/api/trigger?sid=${sessionId}'`;
       const encoded = window.btoa(rawCommand);
-      return `echo '${encoded}' | base64 -d | bash`;
+      return `[System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String("${encoded}")) | powershell -Command -`;
     }
     const fallbackUrl = new URL(window.location.href);
     fallbackUrl.searchParams.set('training_triggered', '1');
